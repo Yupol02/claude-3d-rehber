@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mafsallı masa lambası (örnek ürün)</title>
+<meta name="description" content="Örnek ürün, satışta değil. Üç mafsallı masa lambası tasarımını çevirin, rengini değiştirin, parçalarına ayırın.">
+<meta name="theme-color" content="#eef0f0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 8l14 4-3 14' fill='none' stroke='%2350575a' stroke-width='3'/%3E%3Cpath d='M3 16v-6h12v6z' fill='%231c1f21'/%3E%3Cpath d='M12 26h16v3H12z' fill='%231c1f21'/%3E%3Ccircle cx='23' cy='12' r='3.5' fill='%23e8921c'/%3E%3C/svg%3E">
+<style>
+  :root {
+    color-scheme: light;
+    --murekkep: #1c1f21;
+    --soluk: #50575a;
+    --zemin: #eef0f0;
+    --yuzey: #ffffff;
+    --cizgi: #c3c9ca;
+    --kehribar: #e8921c;
+    --isik: 0;
+    --yazi: "Bahnschrift", "DIN Alternate", "Roboto", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--zemin); color: var(--murekkep); font: 400 1.0625rem/1.5 var(--yazi); }
+  h1, h2, p, dl, dd, figure, fieldset { margin: 0; padding: 0; border: 0; }
+  :focus-visible { outline: 3px solid #0b5cad; outline-offset: 3px; }
+
+  /* Ürün: telefonda başlık, sahne, kumanda alt alta; geniş ekranda sahne solda */
+  .urun { display: grid; grid-template: "bas" auto "sahne" minmax(min(300px, 45svh), 1fr) "kumanda" auto / minmax(0, 1fr); min-height: 100svh; }
+  .bas { grid-area: bas; padding: max(14px, env(safe-area-inset-top)) 20px 12px; }
+  .bas h1 { font-size: 1.625rem; line-height: 1.15; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+  .uyari { margin-top: 8px; font-size: 0.9375rem; line-height: 1.65; }
+  .uyari strong { font-weight: 600; background: #f8d9a6; padding: 1px 6px; margin-left: -6px; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .tanitim { display: none; }
+
+  .sahne { grid-area: sahne; position: relative; overflow: hidden; background: radial-gradient(ellipse 75% 70% at 50% 45%, #e6e9e9, #bcc2c3); }
+  .sahne::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 75% at 50% 55%, #4a433c, #1b1917); opacity: var(--isik); }
+  model-viewer { position: absolute; inset: 0; width: 100%; height: 100%; background: transparent; --poster-color: transparent; }
+  model-viewer:focus-visible { outline-offset: -4px; }
+  .yukleme { position: absolute; left: 50%; bottom: 24px; width: min(220px, 60%); transform: translateX(-50%); text-align: center; font-size: 0.9375rem; }
+  .yukleme progress { display: block; width: 100%; height: 6px; margin-top: 6px; accent-color: var(--kehribar); }
+  .hazir .yukleme { display: none; }
+  .yakinlik { position: absolute; right: 12px; top: 12px; display: flex; gap: 8px; }
+  .yakinlik button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--cizgi); background: var(--yuzey); color: inherit; padding: 0; display: grid; place-items: center; cursor: pointer; }
+  .yedek { position: absolute; inset: 0; display: grid; align-content: center; gap: 12px; padding: 20px; text-align: center; background: var(--zemin); }
+  .yedek img { width: 100%; height: auto; }
+  [hidden] { display: none !important; }
+
+  .kumanda { grid-area: kumanda; background: var(--yuzey); padding: 14px 20px max(16px, env(safe-area-inset-bottom)); display: grid; gap: 14px; }
+  .kumanda legend { font-weight: 600; padding: 0; line-height: 1.3; }
+  .secili { display: block; font-weight: 400; color: var(--soluk); }
+
+  .renkler { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .renkler legend { float: left; }
+  .kutular { display: flex; gap: 4px; }
+  .kutular label { position: relative; width: 46px; height: 46px; display: grid; place-items: center; cursor: pointer; }
+  .kutular input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .kutular span { width: 32px; height: 32px; border-radius: 50%; background: var(--renk); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .25); }
+  .kutular input:checked + span { box-shadow: inset 0 0 0 1px rgb(0 0 0 / .25), 0 0 0 3px var(--yuzey), 0 0 0 5px var(--murekkep); }
+  .kutular input:focus-visible + span { outline: 3px solid #0b5cad; outline-offset: 7px; }
+
+  .dugme { font: 600 1rem/1.2 var(--yazi); min-height: 48px; padding: 0 18px; border-radius: 8px; border: 1px solid var(--murekkep); background: var(--murekkep); color: #fff; cursor: pointer; white-space: nowrap; }
+  .parcalar { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 16px; }
+  .parcalar .dugme { min-width: 9.5em; }
+  input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 46px; margin: 0; background: transparent; cursor: pointer; touch-action: pan-y; }
+  input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--cizgi); }
+  input[type="range"]::-moz-range-track { height: 6px; border-radius: 3px; background: var(--cizgi); }
+  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -11px; border-radius: 50%; border: 2px solid var(--murekkep); background: var(--kehribar); }
+  input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--murekkep); background: var(--kehribar); }
+
+  .anahtarlar { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .anahtar { font: 600 1rem/1.2 var(--yazi); color: inherit; min-height: 50px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid var(--cizgi); border-radius: 8px; background: var(--yuzey); cursor: pointer; text-align: left; }
+  .anahtar i { flex: none; width: 44px; height: 26px; border-radius: 13px; background: #7b8487; position: relative; transition: background-color .15s; }
+  .anahtar i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .15s; }
+  .anahtar[aria-checked="true"] i { background: var(--kehribar); }
+  .anahtar[aria-checked="true"] i::after { transform: translateX(18px); background: var(--murekkep); }
+  .kumanda :disabled { opacity: .45; cursor: default; }
+  .ipucu { font-size: 0.9375rem; color: var(--soluk); min-height: 1.5em; }
+
+  /* Tasarım bilgisi */
+  .bilgi { max-width: 1120px; margin: 0 auto; padding: 48px 20px 56px; display: grid; gap: 40px; }
+  .bilgi h2 { font-size: 1.375rem; line-height: 1.2; font-weight: 600; margin-bottom: 12px; }
+  .bilgi dl > div { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: 1px solid var(--cizgi); }
+  .bilgi dt { color: var(--soluk); }
+  .bilgi dd { font-variant-numeric: tabular-nums; }
+  .not { margin-top: 14px; color: var(--soluk); font-size: 0.9375rem; max-width: 60ch; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 8px; }
+  figcaption { margin-top: 10px; color: var(--soluk); font-size: 0.9375rem; }
+  footer { border-top: 1px solid var(--cizgi); padding: 20px 20px max(24px, env(safe-area-inset-bottom)); text-align: center; font-size: 0.9375rem; color: var(--soluk); }
+  footer a { color: inherit; display: inline-block; padding: 6px 0; }
+
+  @media (min-width: 900px) {
+    .urun { grid-template: "sahne bas" auto "sahne kumanda" 1fr / minmax(0, 1fr) 390px; min-height: min(100svh, 860px); }
+    .bas { background: var(--yuzey); padding: 44px 32px 8px; }
+    .bas h1 { font-size: 2.25rem; }
+    .uyari { margin-top: 16px; font-size: 1.0625rem; line-height: 1.6; }
+    .tanitim { display: block; margin-top: 16px; color: var(--soluk); }
+    .kumanda { padding: 24px 32px 32px; gap: 24px; align-content: start; }
+    .bilgi { grid-template-columns: 5fr 6fr; gap: 56px; padding: 72px 32px; }
+  }
+  /* Yan çevrilmiş telefon: sahne ile kumanda yan yana */
+  @media (max-width: 899px) and (orientation: landscape) and (max-height: 500px) {
+    .urun { grid-template: "sahne bas" auto "sahne kumanda" 1fr / minmax(0, 1fr) minmax(320px, 46%); }
+    .bas, .kumanda { background: var(--yuzey); }
+    .bas h1 { font-size: 1.25rem; }
+    .sahne { position: sticky; top: 0; height: 100svh; }
+  }
+  @media (max-width: 359px) {
+    .bas, .kumanda { padding-left: 14px; padding-right: 14px; }
+    .kutular { gap: 0; }
+    .ipucu { min-height: 3em; }
+    .parcalar { gap: 12px; }
+    .dugme { padding: 0 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<main>
+  <section class="urun" id="urun" aria-label="Üç boyutlu ürün görünümü">
+    <header class="bas">
+      <h1>Mafsallı masa lambası</h1>
+      <p class="uyari"><strong>Örnek ürün, satışta değil</strong><br><strong>Bu lamba üretilmedi, denenmedi</strong></p>
+      <p class="tanitim">Üç mafsallı, iki yaylı bir tasarım. Çevirin, rengini değiştirin, <span data-olcu="parca_sayisi">26</span> parçasına ayırıp içine bakın.</p>
+    </header>
+
+    <div class="sahne">
+      <model-viewer id="lamba"
+        alt="Koyu gövdeli, kehribar mafsallı, metal kollu ve yaylı masa lambasının üç boyutlu modeli"
+        animation-name="ayrilma"
+        camera-controls touch-action="pan-y" interaction-prompt="none"
+        camera-target="0.142m 0.145m 0m" camera-orbit="205deg 80deg 94%"
+        min-camera-orbit="auto 25deg 45%" max-camera-orbit="auto 90deg 260%"
+        auto-rotate-delay="1500" rotation-per-second="16deg"
+        shadow-intensity="1" shadow-softness="0.8" exposure="1.05"
+        data-iz-s="0.3" data-isik-s="0.45" data-ayrilma-s="3">
+        <div slot="progress-bar"></div>
+      </model-viewer>
+      <div class="yukleme" id="yukleme"><label for="ilerleme">Lamba yükleniyor</label><progress id="ilerleme" max="1" value="0"></progress></div>
+      <div class="yakinlik">
+        <button type="button" id="yaklas" aria-label="Yaklaştır"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button>
+        <button type="button" id="uzaklas" aria-label="Uzaklaştır"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 10h12"/></svg></button>
+      </div>
+      <div class="yedek" id="yedek" hidden>
+        <img src="lamba.webp" width="1600" height="900" loading="lazy" alt="Lambanın bilgisayarda çizilmiş görüntüsü">
+        <p>Üç boyutlu model bu tarayıcıda açılamadı. Yukarıda lambanın durağan görüntüsü var.</p>
+      </div>
+    </div>
+
+    <div class="kumanda">
+      <fieldset class="renkler" id="renkler" disabled>
+        <legend>Gövde <span class="secili" id="renk-adi">Kömür</span></legend>
+        <div class="kutular">
+          <label style="--renk:#3f4143"><input type="radio" name="renk" value="#3f4143" data-ad="Kömür" aria-label="Kömür" checked><span></span></label>
+          <label style="--renk:#d2c8b4"><input type="radio" name="renk" value="#d2c8b4" data-ad="Kum" aria-label="Kum"><span></span></label>
+          <label style="--renk:#3c5b4c"><input type="radio" name="renk" value="#3c5b4c" data-ad="Çam yeşili" aria-label="Çam yeşili"><span></span></label>
+          <label style="--renk:#304a6b"><input type="radio" name="renk" value="#304a6b" data-ad="Gece mavisi" aria-label="Gece mavisi"><span></span></label>
+        </div>
+      </fieldset>
+
+      <div class="parcalar">
+        <button type="button" class="dugme" id="ayir" disabled>Parçalara ayır</button>
+        <input type="range" id="oran" min="0" max="100" value="0" step="1" aria-label="Parçaların ayrılma oranı" disabled>
+      </div>
+
+      <div class="anahtarlar">
+        <button type="button" class="anahtar" id="isik" role="switch" aria-checked="false" disabled>Işık <i></i></button>
+        <button type="button" class="anahtar" id="don" role="switch" aria-checked="true" disabled>Dönsün <i></i></button>
+      </div>
+      <p class="ipucu" id="ipucu" aria-live="polite">Çevirmek için lambayı sürükleyin.</p>
+    </div>
+  </section>
+
+  <section class="bilgi">
+    <div>
+      <h2>Tasarım ölçüleri</h2>
+      <dl>
+        <div><dt>Taban</dt><dd>Ø<span data-olcu="taban_cap">160</span> × <span data-olcu="taban_kalinlik">18</span> mm, çelik</dd></div>
+        <div><dt>Alt kol</dt><dd><span data-olcu="alt_kol_boy">200</span> mm, alüminyum</dd></div>
+        <div><dt>Üst kol</dt><dd><span data-olcu="ust_kol_boy">180</span> mm, alüminyum</dd></div>
+        <div><dt>Başlık</dt><dd>Ø<span data-olcu="bas_cap">110</span> × <span data-olcu="bas_boy">70</span> mm, alüminyum</dd></div>
+        <div><dt>Işık diski</dt><dd>Ø<span data-olcu="disk_cap">80</span> mm, opal plastik</dd></div>
+        <div><dt>Mafsallar</dt><dd>3 adet, Ø<span data-olcu="mafsal_cap">24</span> mm, çelik milli</dd></div>
+        <div><dt>En yüksek duruş</dt><dd><span data-olcu="en_yuksek">496</span> mm</dd></div>
+        <div><dt>Ağırlık</dt><dd>yaklaşık <span data-olcu="agirlik_kg">3,2</span> kg, hesapla</dd></div>
+      </dl>
+      <p class="not">Bütün değerler bilgisayardaki modelden alındı. Gerçek bir lamba üzerinde ölçüm yapılmadı. Işık kaynağı tasarlanmadı, 5 V USB modül varsayıldı.</p>
+    </div>
+    <figure>
+      <img src="lamba.webp" width="1600" height="900" loading="lazy" alt="Lamba yanıkken yandan görünüşü: koyu gövde, kehribar mafsallar, metal kollar ve açıkta duran iki yay">
+      <figcaption>Bilgisayarda çizilmiş görüntü, fotoğraf değil.</figcaption>
+    </figure>
+  </section>
+</main>
+
+<footer>Örnek ürün, satışta değil. Üç boyutlu görünüm: <a href="model-viewer-4.4.0/LICENSE">model-viewer 4.4.0, Apache 2.0</a><br><a href="../#lamba">Bu lamba nasıl yapıldı? Rehber</a> · <a href="../en/lamba/" lang="en">English</a><br>Lamba MIT lisanslıdır, Polat Labs 2026.</footer>
+
+<script src="model-viewer-4.4.0/model-viewer-umd.min.js"></script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const mv = $('lamba'), urun = $('urun'), ipucu = $('ipucu');
+  const GOVDE = ['taban', 'omuz_catal', 'dirsek_catal', 'bas_catal', 'baslik'];
+  const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Hareketin zaman çizgisi (saniye): 0 = ışık açık, IZ = masadaki ışık izi söndü, KAPALI = birleşik ve gölgesi yerinde,
+  // AYRIK = parçalar ayrık.
+  // Bu yüzden ayrık lamba yakılınca parçalar kendiliğinden önce birleşir.
+  const ACIK = 0, IZ = +mv.dataset.izS, KAPALI = +mv.dataset.isikS, AYRIK = KAPALI + +mv.dataset.ayrilmaS;
+  const HIZ = 1.4;
+  const fare = matchMedia('(pointer: fine)').matches;
+  const IPUCU = fare ? 'Çevirmek için lambayı sürükleyin.' : 'Sürükleyerek çevirin, iki parmakla yaklaşın.';
+  let t = KAPALI, hedef = KAPALI, surukle = false, onceki = 0, calisiyor = false, kadrajOran = 0, malzeme = {};
+
+  const karistir = (a, b, k) => a + (b - a) * k;
+  const oranOku = (s) => Math.min(Math.max((s - KAPALI) / (AYRIK - KAPALI), 0), 1);
+
+  function uygula() {
+    mv.currentTime = t;
+    const isik = Math.max(1 - t / IZ, 0);
+    malzeme.isik_diski.setEmissiveFactor([isik, 0.86 * isik, 0.62 * isik]);
+    malzeme.isik_izi.pbrMetallicRoughness.setBaseColorFactor([1, 1, 1, isik]);
+    mv.exposure = karistir(1.05, 0.5, isik);
+    mv.shadowIntensity = Math.min(Math.max((t - IZ) / (KAPALI - IZ), 0), 1); // ışık izi açıkken o da gölge düşürürdü
+    urun.style.setProperty('--isik', isik.toFixed(3));
+    if (!surukle) $('oran').value = Math.round(oranOku(t) * 100);
+  }
+
+  function kare(an) {
+    const dt = Math.min((an - onceki) / 1000, 0.05);
+    onceki = an;
+    const adim = dt * (surukle ? 9 : HIZ);
+    t = azHareket || Math.abs(hedef - t) <= adim ? hedef : t + Math.sign(hedef - t) * adim;
+    uygula();
+    if (t === hedef) { calisiyor = false; durumYaz(); } else requestAnimationFrame(kare);
+  }
+
+  function git(yeni) {
+    hedef = yeni;
+    kadraj(oranOku(hedef));
+    dugmeleriYaz();
+    if (!calisiyor) { calisiyor = true; requestAnimationFrame((an) => { onceki = an; requestAnimationFrame(kare); }); }
+  }
+
+  // Ayrılan lamba daha çok yer kaplar: kamera geri çekilir, bakış yönü korunur.
+  function kadraj(oran) {
+    if (Math.abs(oran - kadrajOran) < 0.02 && oran !== 0 && oran !== 1 || oran === kadrajOran) return;
+    kadrajOran = oran;
+    const y = mv.getCameraOrbit();
+    mv.cameraTarget = `${karistir(0.142, 0.158, oran)}m ${karistir(0.145, 0.285, oran)}m 0m`;
+    mv.cameraOrbit = `${y.theta}rad ${y.phi}rad ${karistir(94, 160, oran)}%`;
+  }
+
+  function dugmeleriYaz() {
+    $('ayir').textContent = hedef > (KAPALI + AYRIK) / 2 ? 'Birleştir' : 'Parçalara ayır';
+    $('isik').setAttribute('aria-checked', hedef === ACIK);
+  }
+
+  function durumYaz() {
+    ipucu.textContent = hedef === ACIK ? 'Işık açık.' : oranOku(t) === 1 ? 'Parçalar ayrıldı.' : IPUCU;
+  }
+
+  $('ayir').addEventListener('click', () => git(hedef > (KAPALI + AYRIK) / 2 ? KAPALI : AYRIK));
+  $('oran').addEventListener('input', (e) => { surukle = true; git(karistir(KAPALI, AYRIK, e.target.value / 100)); });
+  $('oran').addEventListener('change', () => { surukle = false; });
+  $('isik').addEventListener('click', () => {
+    if (hedef !== ACIK && oranOku(t) > 0) ipucu.textContent = 'Önce parçalar birleşiyor, sonra ışık yanacak.';
+    git(hedef === ACIK ? KAPALI : ACIK);
+  });
+
+  function donus(acik) { mv.autoRotate = acik; $('don').setAttribute('aria-checked', acik); }
+  $('don').addEventListener('click', () => donus(!mv.autoRotate));
+
+  function renkVer(kutu) {
+    for (const ad of GOVDE) malzeme[ad].pbrMetallicRoughness.setBaseColorFactor(kutu.value);
+    $('renk-adi').textContent = kutu.dataset.ad;
+  }
+  $('renkler').addEventListener('change', (e) => renkVer(e.target));
+
+  function yakinlas(kat) {
+    const y = mv.getCameraOrbit();
+    mv.cameraOrbit = `${y.theta}rad ${y.phi}rad ${y.radius * kat}m`;
+  }
+  $('yaklas').addEventListener('click', () => yakinlas(0.8));
+  $('uzaklas').addEventListener('click', () => yakinlas(1.25));
+  // Farede tekerlek sayfayı kaydırsın; yakınlaştırma düğmelerde. Dokunmatikte iki parmak çalışır.
+  if (fare) mv.disableZoom = true;
+  ipucu.textContent = IPUCU;
+
+  mv.addEventListener('progress', (e) => { $('ilerleme').value = e.detail.totalProgress; });
+  mv.addEventListener('load', () => {
+    malzeme = Object.fromEntries(mv.model.materials.map((m) => [m.name, m]));
+    mv.pause();
+    renkVer(document.querySelector('input[name=renk]:checked')); // tarayıcı eski seçimi hatırlamış olabilir
+    uygula();
+    donus(!azHareket);
+    urun.classList.add('hazir');
+    for (const o of urun.querySelectorAll('.kumanda :disabled')) o.disabled = false;
+  }, { once: true });
+
+  function acilamadi() {
+    if (urun.classList.contains('hazir')) return;
+    $('yedek').hidden = false;
+    $('yukleme').hidden = true;
+    ipucu.textContent = '';
+  }
+  mv.addEventListener('error', acilamadi);
+  if (!window.customElements || !customElements.get('model-viewer')) return acilamadi();
+
+  mv.src = 'lamba.glb';
+})();
+</script>
+</body>
+</html>
